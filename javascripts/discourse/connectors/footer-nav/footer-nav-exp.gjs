@@ -14,6 +14,9 @@ import DiscourseURL from "discourse/lib/url";
 import { postRNWebviewMessage } from "discourse/lib/utilities";
 import Composer from "discourse/models/composer";
 import { SCROLLED_UP, UNSCROLLED } from "discourse/services/scroll-direction";
+import ChatIconUnreadIndicator from "discourse/plugins/chat/discourse/components/chat/header/icon/unread-indicator" with {
+  discourseImport: "optional",
+};
 import ChatModalNewMessage from "discourse/plugins/chat/discourse/components/chat/modal/new-message";
 
 let headerButtons;
@@ -262,13 +265,6 @@ export default class FooterNavExp extends Component {
     return classes.join(" ");
   }
 
-  get chatUnreadIndicator() {
-    // JIT import because local-dates isn't necessarily enabled
-    const ChatIconUnreadIndicator =
-      require("discourse/plugins/chat/discourse/components/chat/header/icon/unread-indicator").default;
-    return ChatIconUnreadIndicator;
-  }
-
   <template>
     {{this.setDiscourseHubHeaderBg this.modal.activeModal}}
 
@@ -362,7 +358,7 @@ export default class FooterNavExp extends Component {
               class="btn-flat footer-nav__chat
                 {{if this.currentRouteChat 'active'}}"
             />
-            {{this.chatUnreadIndicator}}
+            <ChatIconUnreadIndicator />
           </span>
         {{/if}}
 
